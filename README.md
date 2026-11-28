@@ -4,7 +4,7 @@ Add a keyboard shortcut that rolls only selected dice in Dice Have No Eyes. With
 
 ## Install
 
-Close the game. Open [controls.lua](src/states/controls.lua), download the raw file, and place it at `src/states/controls.lua` inside your save folder. Create the folders as needed.
+Close the game. Download `Roll-Selected-v*.zip` from **Releases** and extract it into your game save folder. You can also download [controls.lua](src/states/controls.lua) and place it at `src/states/controls.lua` inside that folder.
 
 - **Windows** `%APPDATA%\dice_have_no_eyes\`
 - **Steam Deck / Proton** `steamapps/compatdata/4535880/pfx/drive_c/users/steamuser/AppData/Roaming/dice_have_no_eyes/` in your Steam library
