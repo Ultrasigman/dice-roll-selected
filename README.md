@@ -1,6 +1,6 @@
 # Roll Selected
 
-Add a keyboard shortcut that rolls only selected dice in Dice Have No Eyes. With no dice selected, it does nothing, even when there are blank dice on the table. Compatible with build `2026.11.27-76d72f4`.
+Add a keyboard shortcut that rolls only selected dice in Dice Have No Eyes. With no dice selected, it does nothing, even when there are blank dice on the table. Tested on build `2026.11.27-76d72f4`.
 
 ## Install
 

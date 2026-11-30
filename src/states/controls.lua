@@ -142,21 +142,21 @@ local function register_action(keybinds)
 end
 
 local source = original_controls()
-if BUILD_ID == supported_build then
-	local ok, controls = pcall(function()
-		local patched_controls, patched_buttons = prepare(source)
-		register_action(require("src.keybinds"))
-		package.preload[buttons_module] = function(name)
-			return patched_buttons(name, action_id)
-		end
-		return patched_controls
-	end)
-	if ok then
-		print("Roll Selected enabled for " .. BUILD_ID)
-		return controls(..., action_id)
-	end
-	print("Roll Selected skipped: " .. tostring(controls))
-else
-	print("Roll Selected uses the original keybinds for build " .. tostring(BUILD_ID))
+if BUILD_ID ~= supported_build then
+	print("Roll Selected was tested on " .. supported_build .. ", running on " .. tostring(BUILD_ID))
 end
+local ok, controls = pcall(function(...)
+	local patched_controls, patched_buttons = prepare(source)
+	local state = patched_controls(..., action_id)
+	register_action(require("src.keybinds"))
+	package.preload[buttons_module] = function(name)
+		return patched_buttons(name, action_id)
+	end
+	return state
+end, ...)
+if ok then
+	print("Roll Selected enabled for " .. tostring(BUILD_ID))
+	return controls
+end
+print("Roll Selected skipped: " .. tostring(controls))
 return assert(loadstring(source, "@" .. entry_path))(...)
