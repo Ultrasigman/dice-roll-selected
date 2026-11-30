@@ -1,5 +1,5 @@
 -- Mod Name: Roll Selected
-local supported_build = "2026.11.27-76d72f4"
+local supported_build = "2026.11.30-aa562bc"
 local entry_path = "src/states/controls.lua"
 local buttons_module = "src.entities.buttons_clump"
 local buttons_path = "src/entities/buttons_clump.lua"
